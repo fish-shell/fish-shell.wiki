@@ -1,0 +1,1 @@
+Welcome to the fish-shell wiki!
