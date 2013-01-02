@@ -36,20 +36,22 @@ The merge guidance is:
 
 1. Do a rebase for most branches or pull requests, if they are simple - contain only a few commits and touches only a few files. Here is an example:
 
-    >    git checkout -b SomeBody-improvement master
-    >    git pull git://github.com/SomeBody/fish-shell.git improvement
-    >    git rebase master
-    >    git checkout master
-    >    git merge SomeBody-improvement
-    >    git pull --rebase ; git push
+
+    >     git checkout -b SomeBody-improvement master
+    >     git pull git://github.com/SomeBody/fish-shell.git improvement
+    >     git rebase master
+    >     git checkout master
+    >     git merge SomeBody-improvement
+    >     git pull --rebase ; git push
+
 
 2. If the branch or pull request contains a lot of important history, you want to do a regular merge. For example, a large feature was developed incrementally, and most revisions are testable. Then it can be useful to preserve true history, so we can track down exactly when a regression occurred (e.g. with `git bisect`). In that case, do a regular merge. The steps are the same as for a rebase, except omit the `git rebase master` line.
 
 3. If the branch or pull request contains a lot of unimportant history - "thrashing around" - then do a squash merge:
 
-    >    git checkout -b SomeBody-improvement master
-    >    git pull git://github.com/SomeBody/fish-shell.git improvement
-    >    git checkout master
-    >    git merge --squash SomeBody-improvement
-    >    [Add a commit message explaining what you did]
-    >    git pull --rebase ; git push
+    >     git checkout -b SomeBody-improvement master
+    >     git pull git://github.com/SomeBody/fish-shell.git improvement
+    >     git checkout master
+    >     git merge --squash SomeBody-improvement
+    >     [Add a commit message explaining what you did]
+    >     git pull --rebase ; git push
