@@ -1,7 +1,7 @@
 ## Commits
 
 1. Try to follow the [style guide](https://github.com/fish-shell/fish-shell/blob/master/STYLEGUIDE.md). (fish is currently beautified using an automated tool, which will just overwrite any deviations.)
-2. If a commits fixes an issue, reference that issue in the commit message. For example:
+2. If a commit fixes an issue, reference that issue in the commit message. For example:
 
     >     Output embedded null characters more often
     >     https://github.com/fish-shell/fish-shell/issues/444
