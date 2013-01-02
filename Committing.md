@@ -24,11 +24,11 @@
 
 fish uses git, and basic git competency is a must. When merging a pull request, it is necessary to merge into trunk. There are merge types: a normal merge, a merge with rebase, or a squash merge. All of them produce the same code changes, but show different history in the repo. A summary of the differences is:
 
-1. A normal merge will show that the code diverged into separate branches, which were worked on independently, and then later reunited. This is the "true" history, but may be confusing.
+1. A normal merge will show that the code diverged into separate branches, and then later reunited. This is the "true" history, but may be confusing and complicate bisecting.
 2. A merge with rebase will show that the changes were all made on the tip of the trunk, so nothing ever diverged. This is a somewhat falsified history, but it keeps the history linear and understandable.
 3. A squash merge throws away the entire history of the branch, resulting in a single commit.
 
-For more information, refer to a git book. I recommend the free online [Pro Git](http://git-scm.com/book).
+For more information, refer to a git book, like [Pro Git](http://git-scm.com/book), available free online.
 
 The merge guidance is:
 
@@ -41,6 +41,13 @@ The merge guidance is:
     >    git merge SomeBody-improvement
     >    git pull --rebase ; git push
 
-2. Say the branch or pull request contains a lot of important history: a large feature was developed incrementally, and most revisions are testable. Then it can be useful to preserve true history, so we can track down exactly when a regression occurred. In that case, do a regular merge. The steps are the same as for a rebase, except omit the `git rebase master` line.
+2. If the branch or pull request contains a lot of important history, you want to do a regular merge. For example, a large feature was developed incrementally, and most revisions are testable. Then it can be useful to preserve true history, so we can track down exactly when a regression occurred (e.g. with `git bisect`. In that case, do a regular merge. The steps are the same as for a rebase, except omit the `git rebase master` line.
 
-3. (squash merge TBD)
+3. If the branch or pull request contains a lot of unimportant history - "thrashing around" - then do a squash merge:
+
+    >    git checkout -b SomeBody-improvement master
+    >    git pull git://github.com/SomeBody/fish-shell.git improvement
+    >    git checkout master
+    >    git merge --squash SomeBody-improvement
+    >    [Add a commit message explaining what you did]
+    >    git pull --rebase ; git push
