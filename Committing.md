@@ -1,4 +1,4 @@
-## Committing
+## Commits
 
 1. Try to follow the [style guide](https://github.com/fish-shell/fish-shell/blob/master/STYLEGUIDE.md). (fish is currently beautified using an automated tool, which will just overwrite any deviations.)
 2. If a commits fixes an issue, reference that issue in the commit message. For example:
@@ -12,7 +12,7 @@
 
     If the fix is found to have caused problems and we have to revisit it, this will help us reproduce the original issues.
 
-3. If a change fixes a high-visibility bug, has significant user impact, or otherwise should go into the release notes, and there is not an issue for it yet, create an issue, move it to the current milestone, reference in the commit, and then close it. Release notes are generated from the list of closed issues in the milestone.
+3. All significant changes from fish 1.x should have issues tracking them. If you make such a change, and there is not an issue for it yet, create an issue, move it to the current milestone, reference in the commit, and then close it. Release notes are generated from the list of closed issues in the milestone.
 
 4. Do a `pull --rebase` before pushing your commits, so that history can be kept as linear as possible. For example:
 
@@ -20,7 +20,7 @@
     >     git pull --rebase
     >     git push
 
-## Merging
+## Merges
 
 fish uses git, and basic git competency is a must. When merging a pull request, it is necessary to merge into trunk. There are merge types: a normal merge, a merge with rebase, or a squash merge. All of them produce the same code changes, but show different history in the repo. A summary of the differences is:
 
