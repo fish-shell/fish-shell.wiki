@@ -1,5 +1,3 @@
-** fish's Crazy Fork + Pthread Manifesto **
-
 Async safe functions are functions which are safe to call from a signal handler. An async-safe function must be prepared to be invoked re-entrantly at any point in its execution, which makes it very limited in how it can manipulate global state. Locks do not help because the function is invoked on the same thread, and `pthread_mutex_lock` isn't itself async-safe anyways. In its current state, fish does not call any async-unsafe functions from signal handlers.
 
 There's a different but related concept that, as far as I know, has no name: functions which are safe to call after `fork`ing in a multithreaded process. Let's call them multifork-safe. Multifork-safe functions must be prepared to deal with the following issues:
