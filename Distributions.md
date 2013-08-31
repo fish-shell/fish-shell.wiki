@@ -1,6 +1,6 @@
 * Arch:
   * [Offical, stable package page](https://www.archlinux.org/packages/?name=fish)
-  * [Git build AUR](https://aur.archlinux.org/packages/fish-shell-git/) (maintained by [GlitchMr](https://github.com/GlitchMr))
+  * [Git build AUR](https://aur.archlinux.org/packages/fish-shell-git/)
 * Debian:
   * [packages.debian.org - all series](http://packages.debian.org/search?suite=all&exact=1&searchon=names&keywords=fish)
   * [patch-tracker - sources](http://patch-tracker.debian.org/package/fish)
