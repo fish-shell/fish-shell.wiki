@@ -8,6 +8,10 @@
   * [Source](http://pkgs.fedoraproject.org/cgit/fish.git/)
 * FreeBSD:
   * [Ports sources](http://svnweb.freebsd.org/ports/head/shells/fish/)
+* Mac OS X:
+  * Fink
+  * [Homebrew formula](https://github.com/mxcl/homebrew/blob/master/Library/Formula/fish.rb)
+  * [Macports Portfile](https://trac.macports.org/browser/trunk/dports/shells/fish/Portfile)
 * NetBSD:
   * [pkgsrc sources](http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/shells/fish/)
 * OpenSUSE:
