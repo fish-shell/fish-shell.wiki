@@ -4,6 +4,7 @@
 * Debian:
   * [packages.debian.org - all series](http://packages.debian.org/search?suite=all&exact=1&searchon=names&keywords=fish)
   * [patch-tracker - sources](http://patch-tracker.debian.org/package/fish)
+  * [Bug tracker](http://bugs.debian.org/cgi-bin/pkgreport.cgi?ordering=normal;archive=0;src=fish;repeatmerged=0)
 * Fedora:
   * [Source](http://pkgs.fedoraproject.org/cgit/fish.git/)
 * FreeBSD:
