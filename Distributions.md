@@ -19,3 +19,4 @@
   * [Open Build Service - sources](https://build.opensuse.org/package/show/shells/fish)
 * Ubuntu:
   * [package.ubuntu.com - all series](http://packages.ubuntu.com/search?keywords=fish&searchon=names&exact=1&suite=all&section=all)
+  * [Bug tracker](https://bugs.launchpad.net/ubuntu/+source/fish)
