@@ -9,6 +9,8 @@
   * [Source](http://pkgs.fedoraproject.org/cgit/fish.git/)
 * FreeBSD:
   * [Ports sources](http://svnweb.freebsd.org/ports/head/shells/fish/)
+* Gentoo
+  * [Portage](http://packages.gentoo.org/package/app-shells/fish) `-O7`
 * Mac OS X:
   * Fink
   * [Homebrew formula](https://github.com/mxcl/homebrew/blob/master/Library/Formula/fish.rb)
