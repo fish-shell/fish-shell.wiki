@@ -18,7 +18,7 @@ Although you can install individual packages from the nightly repositories, the 
 
 ## Debian
 
-Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:release:2/fish).
+Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
 
 On Debian 6.0 (lenny), as root, execute the following commands:
 
@@ -40,9 +40,64 @@ apt-get install fish
 
 ## Fedora
 
+Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
+
+On Fedora 18, as root, execute the following commands:
+
+```sh
+yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_18/shells:fish:nightly:master.repo
+yum install fish
+```
+
+On Fedora 19, as root, execute the following commands:
+
+```sh
+yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_19/shells:fish:nightly:master.repo
+yum install fish
+```
+
 ## Red Hat Enterprise Linux and CentOS
 
+Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
+
+On RHEL/CentOS 5, as root, execute the following commands:
+
+```sh
+curl http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-5/shells:fish:nightly:master.repo > /etc/yum.repos.d/shells:fish:nightly:master.repo
+yum install fish
+```
+
+On RHEL/CentOS 6, as root, execute the following commands:
+
+```sh
+yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-6/shells:fish:nightly:master.repo
+yum install fish
+```
+
 ## openSUSE
+
+Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
+
+On openSUSE 12.2, as root, execute the following commands:
+
+```sh
+zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_12.2/shells:fish:nightly:master.repo
+zypper install fish
+```
+
+On openSUSE 12.3, as root, execute the following commands:
+
+```sh
+zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_12.3/shells:fish:nightly:master.repo
+zypper install fish
+```
+
+On openSUSE 13.1, as root, execute the following commands:
+
+```sh
+zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_13.1/shells:fish:nightly:master.repo
+zypper install fish
+```
 
 ## Ubuntu
 
