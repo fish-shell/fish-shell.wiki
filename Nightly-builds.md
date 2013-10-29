@@ -1,5 +1,7 @@
 If you would like to help in the development of fish, you have a problem in fish or you would like to help us test new features, you might want to run a nightly build. Nightly builds are the latest version of the source which has been compiled using the same build architecture as released software.
 
+Although we do our best to make sure that the code in the repository is always in a good state, sometimes developers introduce bugs or new behaviour. To run a nightly build, you should always have an alternative shell such as bash or zsh installed on your computer, and be comfortable with how to start it if fish is not working. You should also be subscribed to the mailing list, and willing to report bugs either on GitHub or to the mailing list.
+
 Despite their name, nightly builds are created more often than every night - a build of the latest code checked in should be available no more than 30 minutes after it is checked in.
 
 Nightly builds are currently available on the following platforms:
