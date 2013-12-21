@@ -10,7 +10,7 @@ Nightly builds are currently available on the following platforms:
 * Debian (6.0 and 7.0)
 * openSUSE (12.2 and 12.3)
 * Red Hat Enterprise Linux and CentOS (5 and 6)
-* Fedora (18 and 19)
+* Fedora (18, 19 and 20)
 
 Note that builds of the latest code are easily possible through Homebrew on Mac OS X or AUR on Arch Linux, but these platforms will not keep themselves up-to-date.
 
