@@ -12,7 +12,7 @@ Nightly builds are currently available on the following platforms:
 * Red Hat Enterprise Linux and CentOS (5 and 6)
 * Fedora (18, 19 and 20)
 
-Note that builds of the latest code are easily possible through Homebrew on Mac OS X or AUR on Arch Linux, but these platforms will not keep themselves up-to-date.
+Note that builds of the latest code are easily possible through Homebrew on Mac OS X or AUR on Arch Linux (fish-shell-git package), but these platforms will not keep themselves up-to-date.
 
 If you would like to provide nightly builds for a platform not listed here, please let us know.
 
