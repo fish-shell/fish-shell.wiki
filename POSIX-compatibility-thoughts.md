@@ -14,6 +14,6 @@ It's likely we will want to support invoking pfish functions from native fish, s
 
 As far as possible, we should maintain a unified core. pfish jobs should be represented with the same structure as fish jobs.
 
-Subshells will be a challenge. I hope we can implement them in fish via a background thread.
+Subshells will be a challenge. I hope we can implement them in fish via a background thread, leveraging the "exotic execution model" machinery planned for things like piping between functions.
 
 More to come...
