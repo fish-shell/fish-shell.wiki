@@ -118,5 +118,5 @@ Execute the following commands:
 ```sh
 sudo apt-add-repository ppa:fish-shell/nightly-master
 sudo apt-get update
-sudo apt-get upgrade
+sudo apt-get install fish
 ```
