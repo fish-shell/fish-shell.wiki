@@ -26,7 +26,7 @@ On Debian 6.0 (lenny), as root, execute the following commands:
 
 ```sh
 apt-key adv --keyserver keyserver.ubuntu.com --recv-key D880C8E4
-echo 'http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_6.0/' > /etc/apt/sources.list.d/fish-shell.list
+echo 'deb http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_6.0/ ./' > /etc/apt/sources.list.d/fish-shell.list
 apt-get update
 apt-get install fish
 ```
@@ -35,7 +35,7 @@ On Debian 7.x (wheezy), as root, execute the following commands:
 
 ```sh
 apt-key adv --keyserver keyserver.ubuntu.com --recv-key D880C8E4
-echo 'http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_7.0/' > /etc/apt/sources.list.d/fish-shell.list
+echo 'deb http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_7.0/ ./' > /etc/apt/sources.list.d/fish-shell.list
 apt-get update
 apt-get install fish
 ```
@@ -64,7 +64,6 @@ On Fedora 20, as root, execute the following commands:
 yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_20/shells:fish:nightly:master.repo
 yum install fish
 ```
-
 
 ## Red Hat Enterprise Linux and CentOS
 
