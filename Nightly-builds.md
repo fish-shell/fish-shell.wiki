@@ -115,7 +115,20 @@ Provided through the [fish-shell PPA](https://launchpad.net/~fish-shell).
 Execute the following commands:
 
 ```sh
-sudo apt-add-repository ppa:fish-shell/nightly-master
+sudo add-apt-repository ppa:fish-shell/nightly-master
+```
+
+If the above command errors, you're missing the python-software-properties package. In that case, run:
+
+```sh
+sudo apt-get update
+sudo apt-get install python-software-properties
+sudo add-apt-repository ppa:fish-shell/nightly-master
+```
+
+Then run:
+
+```sh
 sudo apt-get update
 sudo apt-get install fish
 ```
