@@ -7,7 +7,7 @@ signature cd
 
   # Code is divided into usage patterns. Each line represents a separate way you might invoke the command.
   # Values in brackets <> are positional arguments. These automatically show up as variables in the function.
-  # For example, here the function 'cd' would see a variable $DIR (but only in the firs use case)
+  # For example, here the function 'cd' would see a variable $DIR (but only in the first use case)
   Usage:
     cd <DIR>
     cd —-help | -h
