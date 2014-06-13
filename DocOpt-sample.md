@@ -35,7 +35,7 @@ signature ls
     # specified below. PATH is in brackets to show it is a variable (not
     # a literal), and the ellipsis shows that the argument may be repeated.
     # If the argument is repeated, $PATH will be a list of all of the path
-    # values
+    # values, assuming ls is a function and not an external command.
     ls [options] <PATH>...
 
   Options:
