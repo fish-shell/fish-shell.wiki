@@ -1,4 +1,4 @@
-https://github.com/fish-shell/fish-shell/issues/478 discusses "command signatures," which would be a way to combine option parsing, syntax highlighting, completions, and autosuggestions into a single piece of metadata that could be provided for a function or external command. docopt was proposed as a syntax. This page gives samples of what it might look like to write a signature for common commands.
+https://github.com/fish-shell/fish-shell/issues/478 discusses "command signatures," which would be a way to unify option parsing, syntax highlighting, completions, and autosuggestions into a single piece of metadata that could be provided for a function or external command. docopt was proposed as a syntax. This page gives samples of what it might look like to write a signature for common commands.
 
 The samples here pre-suppose that option parsing is a separate syntax, i.e. that the "signature" command kicks fish into a special parsing mode until the end of the signature.
 
