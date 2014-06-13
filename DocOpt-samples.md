@@ -3,8 +3,6 @@ https://github.com/fish-shell/fish-shell/issues/478 discusses "command signature
 The samples here pre-suppose that option parsing is a separate syntax, i.e. that the "signature" command kicks fish into a special parsing mode until the end of the signature. This is definitely not a settled matter.
 
 ```
-# Commands have signatures. A signature may be provided as part of a function definition, or
-# for an external command. The signature both defines the 
 signature cd
 
   # Code is divided into usage patterns. Each line represents a separate way you might invoke the command.
