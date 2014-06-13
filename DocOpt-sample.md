@@ -70,7 +70,7 @@ for some_grep in grep egrep fgrep rgrep
       $some_grep --help | -h
 
     Options:
-      -A, --after-context:  Print NUM lines of trailing context
+      -A <NUM>, --after-context=<NUM>:  Print NUM lines of trailing context
       -a, --text:  Process binary file as text
       -B, --before-context:  Print NUM lines of leading context
       -C, --context:  Print NUM lines of context
@@ -120,12 +120,14 @@ for some_grep in grep egrep fgrep rgrep
       -Z, --null:  Output a zero byte after filename
 
     Arguments:
+      # fish will provide special functions for common cases (file paths, etc).
       # We need a way to indicate that an argument is NOT a valid path
       # Leaving it blank will prevent fish from suggesting any arguments
       PATTERN: 
       COLOR_TYPE: echo never always auto
       PATTERN_FILE: __fish_valid_files
       EXCLUDE_DIR: __fish_default_args
+      NUM: __fish_valid_numbers
   
   end 
 end
