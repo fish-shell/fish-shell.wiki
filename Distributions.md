@@ -17,6 +17,8 @@
   * [Macports Portfile](https://trac.macports.org/browser/trunk/dports/shells/fish/Portfile)
 * NetBSD:
   * [pkgsrc sources](http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/shells/fish/)
+* Nix:
+  * [Nix package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/shells/fish/default.nix)
 * OpenSUSE:
   * [Open Build Service - sources](https://build.opensuse.org/package/show/shells/fish)
 * Solaris:
