@@ -30,6 +30,8 @@ function fish_user_key_bindings
 end
 ```
 
+`funcsave fish_user_key_bindings`
+
 The upshot is that !! gets replaced by the previous command, and that !$ gets replaced by the previous command's last argument.
 
 On the one hand, this is far from complete history substitution, just the two features thereof that account for 95% of its use.
