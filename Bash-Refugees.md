@@ -1,0 +1,37 @@
+I tried, I really tried to give up bash's history substitution. For the most part, I'm successful, but the 'sudo !!' and 'mkdir ...; cd !$' habits are really strong.
+
+So, while I still use fish's vastly improved command line editing features, I did set up the following:
+
+> funced fish_user_key_bindings
+
+```
+function bind_bang
+  switch (commandline -t)
+  case "!"
+    commandline -t $history[1]; commandline -f repaint
+  case "*"
+    commandline -i !
+  end
+end
+
+function bind_dollar
+  switch (commandline -t)
+  case "!"
+    commandline -t ""
+    commandline -f history-token-search-backward
+  case "*"
+    commandline -i '$'
+  end
+end
+
+function fish_user_key_bindings
+  bind ! bind_bang
+  bind '$' bind_dollar
+end
+```
+
+The upshot is that !! gets replaced by the previous command, and that !$ gets replaced by the previous command's last argument.
+
+On the one hand, this is far from complete history substitution, just the two features thereof that account for 95% of its use.
+
+On the other hand, it's superior to Bash history substitution in that the replaced text is added immediately to the current command line, and can be edited.
