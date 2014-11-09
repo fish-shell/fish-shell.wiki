@@ -30,7 +30,7 @@ function fish_user_key_bindings
 end
 ```
 
-`funcsave fish_user_key_bindings`
+`> funcsave fish_user_key_bindings`
 
 The upshot is that !! gets replaced by the previous command, and that !$ gets replaced by the previous command's last argument.
 
