@@ -2,7 +2,7 @@ I tried, I really tried to give up bash's history substitution. For the most par
 
 So, while I still use fish's vastly improved command line editing features, I did set up the following:
 
-> funced fish_user_key_bindings
+`> funced fish_user_key_bindings`
 
 ```
 function bind_bang
