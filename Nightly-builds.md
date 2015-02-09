@@ -83,6 +83,13 @@ yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/
 yum install fish
 ```
 
+On RHEL/CentOS 7, as root, execute the following commands:
+
+```sh
+yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-7/shells:fish:nightly:master.repo
+yum install fish
+```
+
 ## openSUSE
 
 Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
