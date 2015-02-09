@@ -44,13 +44,6 @@ apt-get install fish
 
 Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
 
-On Fedora 18, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_18/shells:fish:nightly:master.repo
-yum install fish
-```
-
 On Fedora 19, as root, execute the following commands:
 
 ```sh
