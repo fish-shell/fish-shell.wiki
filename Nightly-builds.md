@@ -64,6 +64,13 @@ On Fedora 20, as root, execute the following commands:
 yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_20/shells:fish:nightly:master.repo
 yum install fish
 ```
+On Fedora 21, as root, execute the following commands:
+
+```sh
+yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_21/shells:fish:nightly:master.repo
+yum install fish
+```
+
 
 ## Red Hat Enterprise Linux and CentOS
 
