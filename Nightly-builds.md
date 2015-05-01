@@ -1,16 +1,16 @@
-If you would like to help in the development of fish, you have a problem in fish or you would like to help us test new features, you might want to run a nightly build. Nightly builds are the latest version of the source which has been compiled using the same build architecture as released software.
+If you would like to help in the development of fish, you have a problem in fish, or you would like to help us test new features, you might want to run a nightly build. Nightly builds are the latest version of the source which has been compiled using the same build architecture as released software.
 
-Although we do our best to make sure that the code in the repository is always in a good state, sometimes developers introduce bugs or new behaviour. To run a nightly build, you should always have an alternative shell such as bash or zsh installed on your computer, and be comfortable with how to start it if fish is not working. You should also be subscribed to the mailing list, and willing to report bugs either on GitHub or to the mailing list.
+Although we do our best to make sure that the code in the repository is always in a good state, sometimes developers introduce bugs or new behavior. To run a nightly build, you should always have an alternative shell such as bash or zsh installed on your computer, and be comfortable with how to start it if fish is not working. You should also be subscribed to the mailing list, and willing to report bugs either on GitHub or to the mailing list.
 
 Despite their name, nightly builds are created more often than every night - a build of the latest code checked in should be available no more than 30 minutes after it is checked in.
 
 Nightly builds are currently available on the following platforms:
 
-* Ubuntu (12.04 LTS, 12.10, 13.04 and 13.10)
-* Debian (6.0 and 7.0)
-* openSUSE (12.2 and 12.3)
+* Ubuntu (all supported releases - 12.04 LTS, 14.04, 14.10 and 15.04)
+* Debian (7.0 & 8.0)
+* openSUSE (13.1 and 13.2)
 * Red Hat Enterprise Linux and CentOS (5, 6 and 7)
-* Fedora (18, 19 and 20)
+* Fedora (20 & 21)
 
 Note that builds of the latest code are easily possible through Homebrew on Mac OS X or AUR on Arch Linux (fish-shell-git package), but these platforms will not keep themselves up-to-date.
 
@@ -20,100 +20,19 @@ Although you can install individual packages from the nightly repositories, the 
 
 ## Debian
 
-Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
-
-On Debian 6.0 (lenny), as root, execute the following commands:
-
-```sh
-apt-key adv --keyserver keyserver.ubuntu.com --recv-key D880C8E4
-echo 'deb http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_6.0/ ./' > /etc/apt/sources.list.d/fish-shell.list
-apt-get update
-apt-get install fish
-```
-
-On Debian 7.x (wheezy), as root, execute the following commands:
-
-```sh
-apt-key adv --keyserver keyserver.ubuntu.com --recv-key D880C8E4
-echo 'deb http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Debian_7.0/ ./' > /etc/apt/sources.list.d/fish-shell.list
-apt-get update
-apt-get install fish
-```
+[Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 
 ## Fedora
 
-Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
-
-On Fedora 19, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_19/shells:fish:nightly:master.repo
-yum install fish
-```
-
-On Fedora 20, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_20/shells:fish:nightly:master.repo
-yum install fish
-```
-On Fedora 21, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/Fedora_21/shells:fish:nightly:master.repo
-yum install fish
-```
-
+[Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 
 ## Red Hat Enterprise Linux and CentOS
 
-Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
-
-On RHEL/CentOS 5, as root, execute the following commands:
-
-```sh
-curl http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-5/shells:fish:nightly:master.repo > /etc/yum.repos.d/shells:fish:nightly:master.repo
-yum install fish
-```
-
-On RHEL/CentOS 6, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-6/shells:fish:nightly:master.repo
-yum install fish
-```
-
-On RHEL/CentOS 7, as root, execute the following commands:
-
-```sh
-yum-config-manager --add-repo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/RedHat_RHEL-7/shells:fish:nightly:master.repo
-yum install fish
-```
+[Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 
 ## openSUSE
 
-Provided through the [openSUSE Build Service](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
-
-On openSUSE 12.2, as root, execute the following commands:
-
-```sh
-zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_12.2/shells:fish:nightly:master.repo
-zypper install fish
-```
-
-On openSUSE 12.3, as root, execute the following commands:
-
-```sh
-zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_12.3/shells:fish:nightly:master.repo
-zypper install fish
-```
-
-On openSUSE 13.1, as root, execute the following commands:
-
-```sh
-zypper addrepo http://download.opensuse.org/repositories/shells:/fish:/nightly:/master/openSUSE_13.1/shells:fish:nightly:master.repo
-zypper install fish
-```
+[Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 
 ## Ubuntu
 
