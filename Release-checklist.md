@@ -57,3 +57,9 @@ end
 # Send a release announcement
  * Email the fish-users mailing list
  * Consider cc:ing the various distribution maintainers if you have their address to hand
+
+# After the release
+There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Consider:
+ * Running `cpplint`
+ * Running `include-what-you-use`
+ * Updating the autoconf artifacts: pull `config.guess` and `config.sub` from http://git.savannah.gnu.org/gitweb/?p=config.git;a=tree, and `install.sh` from the latest Automake release
