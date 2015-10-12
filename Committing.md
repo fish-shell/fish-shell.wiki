@@ -55,3 +55,14 @@ The merge guidance is:
     >     git merge --squash SomeBody-improvement
     >     [Add a commit message explaining what you did]
     >     git pull --rebase ; git push
+
+4. Alternatively, `git rebase --interactive` can also squash commits, but will keep attribution
+    >     git checkout -b SomeBody-improvement master
+    >     git pull git://github.com/SomeBody/fish-shell.git improvement
+    >     git rebase --interactive master
+    >     [Edit according to the instructions]
+    >     git checkout master
+    >     git merge SomeBody-improvement
+    >     [This should now be a fast-forward which does not create a merge-commit]
+    >     git pull --rebase ; git push
+    
