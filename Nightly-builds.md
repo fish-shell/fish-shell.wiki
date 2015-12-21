@@ -34,6 +34,10 @@ Although you can install individual packages from the nightly repositories, the 
 
 [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 
+## Arch Linux
+
+[Install using Arch User Repositories](https://aur.archlinux.org/packages/fish-git/)
+
 ## Ubuntu
 
 Provided through the [fish-shell PPA](https://launchpad.net/~fish-shell).
