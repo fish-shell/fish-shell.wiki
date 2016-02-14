@@ -5,7 +5,7 @@
 
 # Prep the source tree
  * Bump the version numbers for the non-autoconf build in `fish.xcodeproj/project.pbxproj` and `osx/config.h`
- * Commit this change with `git add fish.xcodeproj/project.pbxproj osx/config.h; git commit -m "Bump version for VERSION"
+ * Commit this change with `git add fish.xcodeproj/project.pbxproj osx/config.h; git commit -m "Bump version for VERSION"`
  * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
  * Push to upstream: `git push --tags origin Integration_$VERSION`
 
@@ -37,7 +37,7 @@ end
  * `for i in fish_$VERSION-1\~*.changes; dput fish-release-2 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
 
 # Prep the OBS repository
- * `mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
+ * `mkdir ~/fish_built/obs/; cd ~/fish_built/obs;`
  * `osc checkout shells:fish:release:2/fish; cd shells:fish:release:2/fish`
  * `rm *.tar.gz *.dsc`
  * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .`
