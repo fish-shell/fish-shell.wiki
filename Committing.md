@@ -2,7 +2,7 @@
 
 1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.md). This is true for the core C++ code as well as the fish script files that are part of the core distribution.
 
-    Note: In the past fish C++ code was beautified using an automated tool which would overwrite any deviations. That is not true at this time which is why you will find code that deviates from the style guide.
+    Note: In the past fish C++ code was beautified by running [astyle](http://astyle.sourceforge.net/astyle.html) to fix any deviations. That is not true at this time which is why you will find code that deviates from the style guide.
 
 2. If a commit fixes an issue, reference that issue in the commit message. For example:
 
