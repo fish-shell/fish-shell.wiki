@@ -21,7 +21,7 @@ You should get the path to the tarball (something like `~/fish_built/fish-$VERSI
  * Unpack the tarball: `tar xf fish_$VERSION.orig.tar.gz; cd fish-$VERSION`. (`uupdate` is an alternative method if you have a previous version available).
  * Copy in the Debian packaging information: `cp -r ~/fish-build/debian/ debian`.
  * Update the Debian changelog for the new version: `dch --newversion "$VERSION-1" --distribution testing`.
- * Build the package for Debian on OBS: `debuild -S -k0C273BBA` (use your GPG key ID).
+ * Build the package for Debian on OBS: `debuild -S -k0C273BBA -Zgzip` (use your GPG key ID).
  * Set up an array for the Ubuntu packages: `set -g PPA_SERIES precise trusty utopic vivid wily`
  * Build the Ubuntu source packages:
 ```
@@ -41,12 +41,13 @@ end
  * `osc checkout shells:fish:release:2/fish; cd shells:fish:release:2/fish`
  * `rm *.tar.gz *.dsc`
  * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .`
- * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .`
+ * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.gz .`
  * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .`
  * Edit `fish.spec` to update the version number (in up to three places).
  * `osc addremove; osc commit -m "New release: $VERSION"`
 
 # Make the Mac builds
+ * `build_tools/make_pkg.sh`
 
 # Update the website
  * Bump the version number
