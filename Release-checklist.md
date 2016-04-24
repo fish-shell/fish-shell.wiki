@@ -10,9 +10,11 @@
  * Push to upstream: `git push --tags origin Integration_$VERSION`
 
 # Create a clean checkout and build the tarball
- * `mkdir ~/fish_built/release; cd ~/fish_built/release`
- * `git clone https://github.com/fish-shell/fish-shell/ -b $VERSION fish-$VERSION`
- * `cd fish-$VERSION; ./build_tools/make_tarball.sh`
+```fish
+mkdir ~/fish_built/release; cd ~/fish_built/release
+git clone https://github.com/fish-shell/fish-shell/ -b $VERSION fish-$VERSION
+cd fish-$VERSION; ./build_tools/make_tarball.sh
+```
 You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.gz` and a SHA-1 sum.)
 
 # Build the Linux source packages.
@@ -22,9 +24,9 @@ You should get the path to the tarball (something like `~/fish_built/fish-$VERSI
  * Copy in the Debian packaging information: `cp -r ~/fish-build/debian/ debian`.
  * Update the Debian changelog for the new version: `dch --newversion "$VERSION-1" --distribution testing`.
  * Build the package for Debian on OBS: `debuild -S -k0C273BBA -Zgzip` (use your GPG key ID).
- * Set up an array for the Ubuntu packages: `set -g PPA_SERIES precise trusty utopic vivid wily`
+ * Set up an array for the Ubuntu packages: `set -g PPA_SERIES precise trusty vivid wily xenial`
  * Build the Ubuntu source packages:
-```
+```fish
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
     debuild -S -sa -k0C273BBA
@@ -37,12 +39,17 @@ end
  * `for i in fish_$VERSION-1\~*.changes; dput fish-release-2 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
 
 # Prep the OBS repository
- * `mkdir ~/fish_built/obs/; cd ~/fish_built/obs;`
- * `osc checkout shells:fish:release:2/fish; cd shells:fish:release:2/fish`
- * `rm *.tar.gz *.dsc`
- * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .`
- * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.gz .`
- * `ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .`
+```fish
+mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
+osc checkout shells:fish:release:2/fish; cd shells:fish:release:2/fish
+rm *.tar.gz *.dsc
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.gz .
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
+cp ~/fish_built/release/fish-$VERSION/fish.spec.in fish.spec
+set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@RPMVERSION@/$RPMVERSION/g" < ~/fish_built/release/fish-$VERSION/fish.spec.in > fish.spec
+``` 
  * Edit `fish.spec` to update the version number (in up to three places).
  * `osc addremove; osc commit -m "New release: $VERSION"`
 
