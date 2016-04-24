@@ -18,15 +18,26 @@ cd fish-$VERSION; ./build_tools/make_tarball.sh
 You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.gz` and a SHA-1 sum.)
 
 # Build the Linux source packages.
- * Copy `~/fish_built/fish-$VERSION.tar.gz` to the staging area (e.g. `cp ~/fish_built/fish-$VERSION.tar.gz ~/fish_built/release/`.
- * Make the Debian staging area: `mkdir -p ~/fish_built/release/dpkgs; cd ~/fish_built/release/dpkgs; ln -s ../fish-$VERSION.tar.gz fish_$VERSION.orig.tar.gz`
- * Unpack the tarball: `tar xf fish_$VERSION.orig.tar.gz; cd fish-$VERSION`. (`uupdate` is an alternative method if you have a previous version available).
- * Copy in the Debian packaging information: `cp -r ~/fish-build/debian/ debian`.
- * Update the Debian changelog for the new version: `dch --newversion "$VERSION-1" --distribution testing`.
- * Build the package for Debian on OBS: `debuild -S -k0C273BBA -Zgzip` (use your GPG key ID).
- * Set up an array for the Ubuntu packages: `set -g PPA_SERIES precise trusty vivid wily xenial`
- * Build the Ubuntu source packages:
 ```fish
+# Copy `~/fish_built/fish-$VERSION.tar.gz` to the staging area 
+cp ~/fish_built/fish-$VERSION.tar.gz ~/fish_built/release/
+# Make the Debian staging area
+mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.gz fish_$VERSION.orig.tar.gz
+# Unpack the tarball
+tar xf fish_$VERSION.orig.tar.gz; and cd fish-$VERSION
+# (uupdate is an alternative method if you have a previous version available).
+# Copy in the Debian packaging information (note - ideally use the debian files from the repository in the future)
+cp -r ~/fish-build/debian/ debian
+# Update the Debian changelog for the new version - interactive
+dch --newversion "$VERSION-1" --distribution testing
+```
+The Debian changelog needs to be inspected.
+```fish
+# Build the package for Debian on OBS (use your GPG key ID)
+debuild -S -k0C273BBA -Zgzip
+# Set up an array for the Ubuntu packages
+set -g PPA_SERIES precise trusty vivid wily xenial
+# Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
     debuild -S -sa -k0C273BBA
@@ -49,9 +60,9 @@ ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
 cp ~/fish_built/release/fish-$VERSION/fish.spec.in fish.spec
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@RPMVERSION@/$RPMVERSION/g" < ~/fish_built/release/fish-$VERSION/fish.spec.in > fish.spec
-``` 
- * Edit `fish.spec` to update the version number (in up to three places).
- * `osc addremove; osc commit -m "New release: $VERSION"`
+## STOP HERE: check the fish.spec file
+osc addremove; osc commit -m "New release: $VERSION"
+```
 
 # Make the Mac builds
  * `build_tools/make_pkg.sh`
