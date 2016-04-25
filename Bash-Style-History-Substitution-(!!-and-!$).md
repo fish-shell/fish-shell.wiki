@@ -4,7 +4,7 @@ So, while I still use fish's vastly improved command line editing features, I di
 
 `> funced fish_user_key_bindings`
 
-```
+```fish
 function bind_bang
   switch (commandline -t)
   case "!"
