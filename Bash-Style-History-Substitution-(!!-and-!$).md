@@ -39,7 +39,7 @@ On the one hand, this is far from complete history substitution, just the two fe
 On the other hand, it's superior to Bash history substitution in that the replaced text is added immediately to the current command line, and can be edited.
 
 ## Abbr based solution for !! (since 2.2.0)
-This runs as a hook after every command and make/replace the abbr !! with "sudo <last ran command>". Then you can just run this abbr by typing `!!<RET>` or let it expand by typing `!!<SPC>`.
+This runs as a hook after every command and make/replace the abbr !! with "sudo *last ran command*". Then you can just run this abbr by typing `!!<RET>` or let it expand by typing `!!<SPC>`.
 
 ```fish
 function sudobangbang --on-event fish_postexec
