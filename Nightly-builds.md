@@ -2,7 +2,7 @@ If you would like to help in the development of fish, you have a problem in fish
 
 Although we do our best to make sure that the code in the repository is always in a good state, sometimes developers introduce bugs or new behavior. To run a nightly build, you should always have an alternative shell such as bash or zsh installed on your computer, and be comfortable with how to start it if fish is not working. You should also be subscribed to the mailing list, and willing to report bugs either on GitHub or to the mailing list.
 
-Despite their name, nightly builds are created more often than every night - a build of the latest code checked in should be available no more than 30 minutes after it is checked in.
+Despite their name, nightly builds are created more often than every night - a build of the latest code checked in should be available no more than 30 minutes after it is checked in. You can check the status of the build service at the [openSUSE Build Service page](https://build.opensuse.org/package/show/shells:fish:nightly:master/fish).
 
 Nightly builds are currently available on the following platforms:
 
@@ -13,7 +13,7 @@ Nightly builds are currently available on the following platforms:
 * Red Hat Enterprise Linux and CentOS (5, 6 and 7)
 * Fedora (20 & 21)
 
-Note that builds of the latest code are easily possible through Homebrew on Mac OS X or AUR on Arch Linux (fish-shell-git package), but these platforms will not keep themselves up-to-date.
+Note that builds of the latest code are easily possible through Homebrew on Mac OS X (`brew install --HEAD fish`) or AUR on Arch Linux (fish-shell-git package), but these platforms will not keep themselves up-to-date.
 
 If you would like to provide nightly builds for a platform not listed here, please let us know.
 
