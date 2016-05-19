@@ -9,9 +9,9 @@ Nightly builds are currently available on the following platforms:
 * Ubuntu (all supported releases - 12.04 LTS, 14.04, 14.10 and 15.04)
 * Debian (7.0 & 8.0)
 * Arch Linux
-* openSUSE (13.1 and 13.2)
+* openSUSE (13.1, 13.2, 42.1, Tumbleweed and Factory)
 * Red Hat Enterprise Linux and CentOS (5, 6 and 7)
-* Fedora (20 & 21)
+* Fedora (22 & 23)
 
 Note that builds of the latest code are easily possible through Homebrew on Mac OS X (`brew install --HEAD fish`) or AUR on Arch Linux (fish-shell-git package), but these platforms will not keep themselves up-to-date.
 
