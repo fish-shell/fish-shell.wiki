@@ -11,6 +11,8 @@
   * [Ports sources](http://svnweb.freebsd.org/ports/head/shells/fish/)
 * Gentoo
   * [Portage](http://packages.gentoo.org/package/app-shells/fish) `-O7`
+* GuixSD
+  * [Package source](http://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/fish.scm)
 * Mac OS X:
   * Fink
   * [Homebrew formula](https://github.com/mxcl/homebrew/blob/master/Library/Formula/fish.rb)
