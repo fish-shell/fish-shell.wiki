@@ -23,6 +23,10 @@
     >     git pull --rebase
     >     git push
 
+6. Avoid force-pushing to the master branch at almost all costs. Among other things, it breaks the [nightly builds](https://github.com/fish-shell/fish-shell/wiki/Nightly-builds).
+
+7. Try and use one change per commit; see the [Pro Git guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines).
+
 ## Merges
 
 When merging a pull request, it is necessary to merge into trunk; i.e., the *master* branch. There are several merge types possible: a normal merge, a merge with rebase, or a squash merge. All of them produce the same code changes, but show different history in the repo. This is important for identifying which commits caused a regression, or why a particular line of code exists. A summary of the differences is:
