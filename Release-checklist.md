@@ -5,7 +5,7 @@
 
 # Prep the source tree
  * Bump the version numbers for the non-autoconf build in `osx/Info.plist` and `osx/config.h`
- * Commit this change with `git add osx/Info.plist osx/config.h; git commit -m "Bump version for VERSION"`
+ * Commit this change with `git add osx/Info.plist osx/config.h; git commit -m "Bump version for $VERSION"`
  * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
  * Push to upstream: `git push --tags origin Integration_$VERSION`
 
