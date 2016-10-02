@@ -26,8 +26,9 @@ mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -
 # Unpack the tarball
 tar xf fish_$VERSION.orig.tar.gz; and cd fish-$VERSION
 # (uupdate is an alternative method if you have a previous version available).
-# Copy in the Debian packaging information (note - ideally use the debian files from the repository in the future)
-cp -r ~/fish-build/debian/ debian
+# Copy in the Debian packaging information
+cp -r ~/fish_built/release/fish-$VERSION/debian debian
+cp -r ~/fish-build/debian/changelog debian/changelog
 # Update the Debian changelog for the new version - interactive
 dch --newversion "$VERSION-1" --distribution testing
 ```
