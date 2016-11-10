@@ -73,6 +73,7 @@ osc addremove; osc commit -m "New release: $VERSION"
  * Change the links for self-hosted builds (OS X)
  * Comment out the links to package repositories until they are up to date and replace with "Coming soon" text or similar.
  * Add the new release notes.
+ * Update the GitHub issue template
 
 # Send a release announcement
  * Email the fish-users mailing list
@@ -80,6 +81,6 @@ osc addremove; osc commit -m "New release: $VERSION"
 
 # After the release
 There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Consider:
- * Running `cpplint`
- * Running `include-what-you-use`
+ * Running `make lint-all`
+ * Merge `master` into `coverity-scan-master`
  * Updating the autoconf artifacts: pull `config.guess` and `config.sub` from http://git.savannah.gnu.org/gitweb/?p=config.git;a=tree, and `install.sh` from the latest Automake release
