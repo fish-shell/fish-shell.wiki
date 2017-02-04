@@ -76,7 +76,7 @@ osc addremove; osc commit -m "New release: $VERSION"
  * Update the GitHub issue template
 
 # Send a release announcement
- * Email the fish-users mailing list
+ * Email the fish-users mailing list. The `build_tools/list_committers_since.fish` script can be used to generate a list of new and returning committers, which helps to recognise the contribution they have made (an idea pinched from the Git release announcements).
  * Consider cc:ing the various distribution maintainers if you have their address to hand
 
 # After the release
