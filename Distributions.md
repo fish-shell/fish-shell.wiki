@@ -28,3 +28,5 @@
 * Ubuntu:
   * [package.ubuntu.com - all series](http://packages.ubuntu.com/search?keywords=fish&searchon=names&exact=1&suite=all&section=all)
   * [Bug tracker](https://bugs.launchpad.net/ubuntu/+source/fish)
+* KaOS:
+  * [Official Package](http://kaosx.tk/packages/index.php?act=show&subdir=main&file=fish-2.5.0-1-x86_64.pkg.tar.xz)
