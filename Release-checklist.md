@@ -37,7 +37,7 @@ The Debian changelog needs to be inspected.
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild -S -k0C273BBA -Zgzip
 # Set up an array for the Ubuntu packages
-set -g PPA_SERIES precise trusty vivid xenial yakkety
+set -g PPA_SERIES trusty vivid xenial yakkety zesty
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
