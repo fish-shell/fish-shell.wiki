@@ -2,6 +2,6 @@ This page lists customization options to ease the transition from Bash-like shel
 
 * [[Bash-Style History Substitution (!! and !$)]]  
 
-* [[Bash Style Command Chaining (&& and ||)]]  
+* [[Bash Style Command Chaining (&& and \|\|)]]  
 
 
