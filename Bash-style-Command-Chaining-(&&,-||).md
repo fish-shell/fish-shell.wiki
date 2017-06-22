@@ -12,4 +12,4 @@ function fish_user_key_bindings
 end
 ```
 
-### Note that binding "&&" for example; means if you want to insert one "&", you need to press "&" and then something else, since fish will wait for the second "&".
+### Note that binding "&&" for example; means if you want to insert one "&", you need to press "&" and then something else, since fish will wait for the second "&". This is different from [the bindings for "!!" and such](https://github.com/fish-shell/fish-shell/wiki/Bash-Style-History-Substitution-(!!-and-!$)) because of limitations in fish's `commandline` builtin (it won't print redirections, pipes or backgrounding).
