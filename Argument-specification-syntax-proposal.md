@@ -1,5 +1,7 @@
 Summary
 --
+Because the issues ([#447](https://github.com/fish-shell/fish-shell/issues/447) and [#478](https://github.com/fish-shell/fish-shell/issues/478)) to implement this had been open for 4.5 years a simpler `argparse` command was implemented for the fish 2.7 release. It is unlikely this will ever be implemented.
+
 We add a notion of a command *signature*, with a syntax based on [docopt](http://docopt.org). The signature is a piece of metadata that provides fish with lots of information about how the command is invoked.
 
 To give you a taste:
