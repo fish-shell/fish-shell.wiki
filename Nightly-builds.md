@@ -53,7 +53,7 @@ If the above command errors, you're missing the python-software-properties packa
 
 ```sh
 sudo apt-get update
-sudo apt-get install python-software-properties
+sudo apt-get install software-properties-common python-software-properties
 sudo add-apt-repository ppa:fish-shell/nightly-master
 ```
 
