@@ -27,3 +27,15 @@ if | if CONDITION; then COMMAND; fi | if CONDITION; COMMAND; end | ...
 for | for VAR in LIST; do COMMAND; done | for VAR in LIST; COMMAND; end | ... 
 while | while CONDITION; do COMMAND; done | while CONDITION; COMMAND; end | ... 
 Arguments to function | `$*` or `$@` | `$argv` | ... 
+
+## References for updating this section
+* [Wikipedia's Comparison of command shells](https://en.wikipedia.org/wiki/Comparison_of_command_shells)
+* [Command Line Interpreters: POSIX Shell, Cmd.exe, PowerShell - Hyperpolyglot](http://hyperpolyglot.org/shell)
+* [Unix Shells: Bash, Fish, Ksh, Tcsh, Zsh - Hyperpolyglot](http://hyperpolyglot.org/unix-shells)
+* [Wikipedia's Command-line interpreter](https://en.wikipedia.org/wiki/Command-line_interface#Command-line_interpreter)
+* [COMMAND.COM, SHELL and COMSPEC](http://www.robvanderwoude.com/command.php)
+* [Wikipedia's Powershell - Comparison of cmdlets with similar commands](https://en.wikipedia.org/wiki/PowerShell#Comparison_of_cmdlets_with_similar_commands)
+* [Comparative Examples in MSH and KSH - PowerShell Team Blog](https://blogs.msdn.microsoft.com/powershell/2006/04/25/comparative-examples-in-msh-and-ksh/)
+* [Is Powershell really this bad? - Reddit. sysadmin](https://www.reddit.com/r/sysadmin/comments/30n5ib/is_powershell_really_this_bad/)
+
+
