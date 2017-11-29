@@ -54,3 +54,13 @@ function sudobangbang --on-event fish_postexec
     abbr !! sudo $argv[1]
 end
 ```
+
+## Note for vi or hybrid mode
+If you are running vi or hybrid mode, you'll need to specify insert mode in the bindings within the `fish_user_key_bindings` file, for example:
+```
+function fish_user_key_bindings
+  fish_hybrid_key_bindings
+  bind -M insert ! bind_bang
+  bind -M insert '$' bind_dollar
+end
+```
