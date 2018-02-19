@@ -81,4 +81,32 @@ function fish_user_key_bindings
 end
 ```
 
+## getting $$ and $?
+
+These will substitute the correct fish versions of these concepts without you having to type another command.
+
+```fish
+# enables $?
+function bind_status
+  commandline -i (echo '$status')
+end
+
+
+# enables $$
+function bind_self
+  commandline -i (echo '%self')
+end
+
+
+# enable keybindings
+function fish_user_key_bindings
+  bind '$?' bind_status
+  bind '$$' bind_self
+end
+```
+
+
 ### Note that binding "&&" for example; means if you want to insert one "&", you need to press "&" and then something else, since fish will wait for the second "&". This is different from [the bindings for "!!" and such](https://github.com/fish-shell/fish-shell/wiki/Bash-Style-History-Substitution-(!!-and-!$)) because of limitations in fish's `commandline` builtin (it won't print redirections, pipes or backgrounding).
+
+
+
