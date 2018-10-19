@@ -2,6 +2,6 @@
 
 This wiki contains information regarding the development 🔨 of the fish shell.
 
-For user documentation, see http://fish.sh
+For user documentation, visit https://fishshell.com
 
 <!-- the friendly interactive shell -->
