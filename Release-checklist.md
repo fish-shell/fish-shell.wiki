@@ -78,10 +78,9 @@ osc addremove; osc commit -m "New release: $VERSION"
  * Add the release notes, tarball, tarball signature and the Mac package/installer
  * For major/minor (X.X.0) releases, add the release notes for the betas as well. Consider adding the preceding release's notes for point releases.
  * Point people away from the GitHub generated tarballs with the following text:
-```
-Download links:
-To download the source code for fish, we suggest the file named "fish-$VERSION.tar.gz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.gz.asc".
-```
+
+> Download links:
+> To download the source code for fish, we suggest the file named "fish-$VERSION.tar.gz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.gz.asc".
 
 # Update the website
  * Bump the version number
