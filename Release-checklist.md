@@ -15,7 +15,13 @@ mkdir ~/fish_built/release; cd ~/fish_built/release
 git clone https://github.com/fish-shell/fish-shell/ -b $VERSION fish-$VERSION
 cd fish-$VERSION; ./build_tools/make_tarball.sh
 ```
-You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.gz` and a SHA-1 sum.)
+You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.gz` and a SHA-256 sum.)
+
+Sign the tarball:
+
+```fish
+gpg --sign --detach --armor fish-$VERSION.tar.gz
+```
 
 # Build the Linux source packages.
 ```fish
@@ -37,7 +43,7 @@ The Debian changelog needs to be inspected.
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild -S -k0C273BBA -Zgzip
 # Set up an array for the Ubuntu packages
-set -g PPA_SERIES trusty xenial zesty artful
+set -g PPA_SERIES trusty xenial bionic cosmic
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
@@ -67,6 +73,15 @@ osc addremove; osc commit -m "New release: $VERSION"
 
 # Make the Mac builds
  * `build_tools/make_pkg.sh`
+
+# Upload to GitHub
+ * Add the release notes, tarball, tarball signature and the Mac package/installer
+ * For major/minor (X.X.0) releases, add the release notes for the betas as well. Consider adding the preceding release's notes for point releases.
+ * Point people away from the GitHub generated tarballs with the following text:
+```
+Download links:
+To download the source code for fish, we suggest the file named "fish-$VERSION.tar.gz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.gz.asc".
+```
 
 # Update the website
  * Bump the version number
