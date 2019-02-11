@@ -54,12 +54,12 @@ end
 
 # Upload the Ubuntu packages
  * `cd ~/fish_built/release/dpkgs`
- * `for i in fish_$VERSION-1\~*.changes; dput fish-release-2 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
+ * `for i in fish_$VERSION-1\~*.changes; dput fish-release-3 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
 
 # Prep the OBS repository
 ```fish
 mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
-osc checkout shells:fish:release:2/fish; cd shells:fish:release:2/fish
+osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
 rm *.tar.gz *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.gz .
