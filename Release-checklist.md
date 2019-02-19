@@ -41,7 +41,7 @@ dch --newversion "$VERSION-1" --distribution testing
 The Debian changelog needs to be inspected.
 ```fish
 # Build the package for Debian on OBS (use your GPG key ID)
-debuild -S -k0C273BBA -Zgzip
+debuild -S -k0C273BBA
 # Set up an array for the Ubuntu packages
 set -g PPA_SERIES trusty xenial bionic cosmic
 # Build the Ubuntu source packages
@@ -62,7 +62,7 @@ mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
 osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
 rm *.tar.gz *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
-ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.gz .
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
 cp ~/fish_built/release/fish-$VERSION/fish.spec.in fish.spec
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
