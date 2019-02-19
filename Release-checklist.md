@@ -60,7 +60,7 @@ end
 ```fish
 mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
 osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
-rm *.tar.gz *.dsc
+rm *.tar.* *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
