@@ -6,15 +6,13 @@ Download the latest version from [the fish website](http://fishshell.com/#get_fi
 
 Alternatively, if you are comfortable using the `git` version control system, you can clone the Git repository from `git://github.com/fish-shell/fish-shell.git`. Change directory into the repository with `cd fish-shell`.
 
-You will now need to configure the source code using the command `autoconf; ./configure`. This step will take a while.
-
 Before you continue, you will need to know the two-letter ISO 639-1 language code of the language you are translating to. These codes can be found in the list of [Codes for the Representation of Names of Languages](http://www.loc.gov/standards/iso639-2/php/code_list.php). For example, the language code for Uighur is ug.
 
-Now you have the source code and it is properly configured. Let's start translating!
+Let's start translating!
 
-First, create an empty translation table for the language you wish to translate to by writing `make po/[LANGUAGE CODE].po` in the fish terminal. For example, if you are translating to Uighur, you should write `make po/ug.po`. This will create the file `po/ug.po`, a template translation table containing all the strings that need to be translated.
+First, create the translation template by running `build_tools/fish_xgettext.fish`. This will output a file `messages.pot`. Copy this file to `po/[LANGUAGE CODE].po` if it does not exist (for example, if you are translating to Uighur, you should type `cp messages.pot po/ug.po`). Alternatively, to update an existing translation, use `msgmerge` (for example, for updating existing Uighur translations, use `msgmerge --update --no-fuzzy-matching po/ug.po messages.pot`).
 
-Open the newly created .po file in your editor of choice, and start translating. The .po file format is  simple. It contains pairs of string in a format like:
+Open the newly created .po file in your editor of choice, and start translating. The .po file format is simple. It contains pairs of string in a format like:
 
 ```
 msgid "%ls: No suitable job\n"
