@@ -95,4 +95,3 @@ osc addremove; osc commit -m "New release: $VERSION"
 There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Consider:
  * Running `make lint-all`
  * Merge `master` into `coverity-scan-master`
- * Updating the autoconf artifacts: pull `config.guess` and `config.sub` from http://git.savannah.gnu.org/gitweb/?p=config.git;a=tree, and `install.sh` from the latest Automake release
