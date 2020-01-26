@@ -62,7 +62,6 @@ rm *.tar.* *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
-cp ~/fish_built/release/fish-$VERSION/fish.spec.in fish.spec
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@RPMVERSION@/$RPMVERSION/g" < ~/fish_built/release/fish-$VERSION/fish.spec.in > fish.spec
 ## STOP HERE: check the fish.spec file
