@@ -41,7 +41,13 @@ The Debian changelog needs to be inspected.
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA
 # Set up an array for the Ubuntu packages
-set -g PPA_SERIES trusty xenial bionic cosmic
+set -g PPA_SERIES (python3 -c "
+from launchpadlib.launchpad import Launchpad
+launchpad = Launchpad.login_anonymously('fish shell build script', 'production', '~/.cache', version='devel')                  
+ubu = launchpad.projects('ubuntu')
+print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True and x['name'] != 'precise'))
+"
+)
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
