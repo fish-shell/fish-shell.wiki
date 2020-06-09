@@ -28,7 +28,7 @@ The links below will add the repository to your system, allowing the package to 
 
 Development builds are currently available on the following platforms:
 
-* Ubuntu (all supported releases except Precise) - [Install using Ubuntu PPA](#ubuntu-ppa-instructions)
+* Ubuntu (all supported releases except Trusty) - [Install using Ubuntu PPA](#ubuntu-ppa-instructions)
 * Debian (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * openSUSE (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * Red Hat Enterprise Linux (versions 6 and 7) - these packages should install cleanly on CentOS 6 & 7, too - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
