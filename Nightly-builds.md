@@ -1,1 +1,1 @@
-See https://github.com/fish-shell/fish-shell/wiki/Development-builds
+See [Development builds](Development-builds)
