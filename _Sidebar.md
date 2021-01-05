@@ -1,6 +1,5 @@
 ## GitHub Wiki Pages
 - [Home](Home)
-- [3rd Party Tools](3rd-Party-Tools)
 - [Argument Specification Syntax Proposal](Argument-specification-syntax-proposal)
 - [Bash Style Command Substitution and Chaining (!! !$ && ||)](Bash-Style-Command-Substitution-and-Chaining-(!!-!$-&&-||))
 - [Committing](Committing)
