@@ -1,6 +1,6 @@
-## Welcome 👋 to the fish-shell wiki!
+## Welcome 👋 to the Fish wiki!
 
-This wiki contains information regarding the development 🔨 of the fish shell.
+This wiki has information about the development of Fish.
 
 For user documentation, visit https://fishshell.com
 
