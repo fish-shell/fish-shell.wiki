@@ -51,7 +51,7 @@ This runs as a hook after every command and make/replace the abbr !! with "sudo 
 
 ```fish
 function sudobangbang --on-event fish_postexec
-    abbr !! sudo $argv[1]
+    abbr -g !! sudo $argv[1]
 end
 ```
 
