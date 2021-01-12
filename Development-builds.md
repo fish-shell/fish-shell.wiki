@@ -34,7 +34,7 @@ Development builds are currently available on the following platforms:
 * Red Hat Enterprise Linux (versions 6 and 7) - these packages should install cleanly on CentOS 6 & 7, too - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * CentOS (version 8) - these packages should install cleanly on Red Hat Enterprise Linux 8, too - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * Fedora (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
-* Arch - via the AUR `fish-shell-git` package (note this will not keep itself up-to-date)
+* Arch - via the AUR `fish-git` package (note this will not keep itself up-to-date)
 
 ## Ubuntu PPA instructions
 
