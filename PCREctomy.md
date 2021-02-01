@@ -27,9 +27,22 @@ The justification is contained in the commit message for b418e36f226b754b:
 >     between pcre2-10.34.tar.gz and ./pcre2-10.34/. Or better yet, cease including
 >     pcre2.
 
-There's no simple method for how this is done but the following commits should be reviewed:
+The following commits are also of interest:
 
 * 783a895b1163149d (alter CMake flags)
 * 8f50e5721df66288 (some files NOT to remove)
 * 3252d0fd034ccd75 (unneeded CMake include)
 * b418e36f226b754b (original operation)
+
+The simpler method followed in 97be837ff5dd4628f037cc8dce640dc60f93147c is roughly:
+
+```fish
+cd pcre2
+rm -r ltmain.sh Makefile* configure m4 Run* *.bat perltest.sh testdata doc
+cd src/
+rm -r -r sljit/ pcre2_jit_test.c pcre2grep.c pcre2test.c
+
+# Add "QUIET" to the Find_Package lines in CMakelists.txt
+```
+
+It yields a size of 2.7MB instead of 2.1MB for pcre 10.36.
