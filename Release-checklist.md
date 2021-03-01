@@ -3,7 +3,7 @@
  * Branch the tree to the appropriate "Integration" branch.
 
 # Prep the source tree
- * Note the release date in the release notes and commit this change: `git add CHANGELOG.md; git commit -m "Release $VERSION"`
+ * Note the release date in the release notes and commit this change: `git add CHANGELOG.rst; git commit -m "Release $VERSION"`
  * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
  * Push to upstream: `git push --tags origin Integration_$VERSION`
 
@@ -13,22 +13,22 @@ mkdir ~/fish_built/release; cd ~/fish_built/release
 git clone https://github.com/fish-shell/fish-shell/ -b $VERSION fish-$VERSION
 cd fish-$VERSION; ./build_tools/make_tarball.sh
 ```
-You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.gz` and a SHA-256 sum.)
+You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.xz` and a SHA-256 sum.)
 
 Sign the tarball:
 
 ```fish
-gpg --sign --detach --armor fish-$VERSION.tar.gz
+gpg --sign --detach --armor fish-$VERSION.tar.xz
 ```
 
 # Build the Linux source packages.
 ```fish
-# Copy `~/fish_built/fish-$VERSION.tar.gz` to the staging area 
-cp ~/fish_built/fish-$VERSION.tar.gz ~/fish_built/release/
+# Copy `~/fish_built/fish-$VERSION.tar.xz` to the staging area 
+cp ~/fish_built/fish-$VERSION.tar.xz ~/fish_built/release/
 # Make the Debian staging area
-mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.gz fish_$VERSION.orig.tar.gz
+mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.xz fish_$VERSION.orig.tar.xz
 # Unpack the tarball
-tar xf fish_$VERSION.orig.tar.gz; and cd fish-$VERSION
+tar xf fish_$VERSION.orig.tar.xz; and cd fish-$VERSION
 # (uupdate is an alternative method if you have a previous version available).
 # Copy in the Debian packaging information
 cp -r ~/fish_built/release/fish-$VERSION/debian debian
@@ -45,7 +45,7 @@ set -g PPA_SERIES (python3 -c "
 from launchpadlib.launchpad import Launchpad
 launchpad = Launchpad.login_anonymously('fish shell build script', 'production', '~/.cache', version='devel')                  
 ubu = launchpad.projects('ubuntu')
-print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True)
+print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True and x['name'] not in ('trusty', 'precise')))   
 "
 )
 # Build the Ubuntu source packages
@@ -65,7 +65,7 @@ end
 mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
 osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
 rm *.tar.* *.dsc
-ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.gz .
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
@@ -79,18 +79,17 @@ osc addremove; osc commit -m "New release: $VERSION"
 
 # Upload to GitHub
  * Add the release notes, tarball, tarball signature and the Mac package/installer
- * For major/minor (X.X.0) releases, add the release notes for the betas as well. Consider adding the preceding release's notes for point releases.
+ * For major/minor (X.X.0) releases, add the release notes for the betas (if any) as well. Consider adding the preceding release's notes for point releases.
  * Point people away from the GitHub generated tarballs with the following text:
 
 > Download links:
-> To download the source code for fish, we suggest the file named "fish-$VERSION.tar.gz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.gz.asc".
+> To download the source code for fish, we suggest the file named "fish-$VERSION.tar.xz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.xz.asc".
 
 # Update the website
  * Bump the version number
- * Change the links for self-hosted builds (OS X)
+ * Change the links for self-hosted builds (macOS)
  * Comment out the links to package repositories until they are up to date and replace with "Coming soon" text or similar.
  * Add the new release notes.
- * Update the GitHub issue template
 
 # Send a release announcement
  * Email the fish-users mailing list. The `build_tools/list_committers_since.fish` script can be used to generate a list of new and returning committers, which helps to recognise the contribution they have made (an idea pinched from the Git release announcements).
