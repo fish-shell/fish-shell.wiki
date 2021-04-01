@@ -17,13 +17,8 @@ end
 
 function bind_dollar
   switch (commandline -t)
-  
-  case "!"
-    commandline -t -- ""
-    commandline -f history-token-search-backward
-
-  # Variation on the vanilla "!" case
-  # =================================
+  # Variation on the original, vanilla "!" case
+  # ===========================================
   #
   # If the `!$` is preceded by text, search backward for tokens that
   # contain that text as a substring. E.g., if we'd previously run
@@ -41,8 +36,7 @@ function bind_dollar
   #   git branch -d a_feature_branch
   #
   case "*!"
-    commandline -t -- (commandline --current-token | head -n '-2')
-    commandline -f history-token-search-backward
+    commandline -f backward-delete-char history-token-search-backward
   case "*"
     commandline -i '$'
   end
