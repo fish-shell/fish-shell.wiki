@@ -29,4 +29,4 @@ msgstr "%ls: Inget passande jobb\n"
 `%s`, `%ls`, `%d` and other tokens beginning with `%` are placeholders. These will be replaced by a value by fish at runtime. You must always take care to use exactly the same placeholders in the same order in your translation. (There are ways to avoid this, but they are too complicated for this short
 introduction. See the full manual for the printf C function for more information.)
 
-Once you have provided a translation for fish, please submit it to our [mailing list](https://lists.sourceforge.net/lists/listinfo/fish-users), or submitting a pull request if you are using Git.
+Once you have provided a translation for fish, please submit a pull request.
