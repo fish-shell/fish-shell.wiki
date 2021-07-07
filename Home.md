@@ -2,6 +2,6 @@
 
 This wiki has information about the development of Fish.
 
-For user documentation, visit https://fishshell.com
+For user documentation, visit https://fishshell.com/docs/current/index.html
 
 <!-- the friendly interactive shell -->
