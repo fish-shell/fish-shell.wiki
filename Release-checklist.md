@@ -74,8 +74,12 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@RPMVERSION@/$RPMVERSION/g" < ~/fish_built
 osc addremove; osc commit -m "New release: $VERSION"
 ```
 
-# Make the Mac builds
- * `build_tools/make_pkg.sh`
+# Create the Mac packages
+* `./build_tools/make_pkg.sh`
+* `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.pkg <AC_USER>`
+* `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.app.zip <AC_USER>`
+
+The Mac packages consist of a Mac installer package `.pkg` and a double-clickable app. Anyone can build these, however both must be code-signed and [notarized](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow) to launch successfully on users' machines. [ridiculous_fish](https://github.com/ridiculousfish) currently holds the code signing certs.
 
 # Upload to GitHub
  * Add the release notes, tarball, tarball signature and the Mac package/installer
@@ -86,10 +90,7 @@ osc addremove; osc commit -m "New release: $VERSION"
 > To download the source code for fish, we suggest the file named "fish-$VERSION.tar.xz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.xz.asc".
 
 # Update the website
- * Bump the version number
- * Change the links for self-hosted builds (macOS)
- * Comment out the links to package repositories until they are up to date and replace with "Coming soon" text or similar.
- * Add the new release notes.
+ * Clone down [`fish-site`](https://github.com/fish-shell/fish-site/) and follow the ["Making a New Release" instructions](https://github.com/fish-shell/fish-site/blob/master/CONTRIBUTING.md#making-a-new-release).
 
 # Send a release announcement
  * Email the fish-users mailing list. The `build_tools/list_committers_since.fish` script can be used to generate a list of new and returning committers, which helps to recognise the contribution they have made (an idea pinched from the Git release announcements).
