@@ -15,7 +15,7 @@
   * [Package source](http://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/fish.scm)
 * Mac OS X:
   * Fink
-  * [Homebrew formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/fish.rb)
+  * [Homebrew formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/f/fish.rb)
   * [Macports Portfile](https://trac.macports.org/browser/trunk/dports/shells/fish/Portfile)
 * NetBSD:
   * [pkgsrc sources](http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/shells/fish/)
