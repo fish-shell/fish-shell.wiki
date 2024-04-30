@@ -29,6 +29,11 @@ cp ~/fish_built/fish-$VERSION.tar.xz ~/fish_built/release/
 mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.xz fish_$VERSION.orig.tar.xz
 # Unpack the tarball
 tar xf fish_$VERSION.orig.tar.xz; and cd fish-$VERSION
+# Make the vendor tarball
+build_tools/make_vendor_tarball.sh
+ln -s ~/fish_built/fish-$VERSION-vendor.tar.xz ../fish_$VERSION.orig-cargo-vendor.tar.xz
+mkdir cargo-vendor
+tar -C cargo-vendor -x -f ../fish_$VERSION.orig-cargo-vendor.tar.xz
 # (uupdate is an alternative method if you have a previous version available).
 # Copy in the Debian packaging information
 cp -r ~/fish_built/release/fish-$VERSION/debian debian
@@ -39,19 +44,19 @@ dch --newversion "$VERSION-1" --distribution testing
 The Debian changelog needs to be inspected.
 ```fish
 # Build the package for Debian on OBS (use your GPG key ID)
-debuild -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA
+debuild -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
 # Set up an array for the Ubuntu packages
 set -g PPA_SERIES (python3 -c "
 from launchpadlib.launchpad import Launchpad
 launchpad = Launchpad.login_anonymously('fish shell build script', 'production', '~/.cache', version='devel')                  
 ubu = launchpad.projects('ubuntu')
-print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True and x['name'] not in ('trusty', 'precise')))   
+print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True and x['name'] not in ('trusty', 'xenial', 'bionic')))   
 "
 )
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
-    debuild -S -sa -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA
+    debuild -S -sa -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
     sed -i -e "s/$VERSION-1~$series)/$VERSION-1)/" -e "s/$series/testing/" debian/changelog
 end
 ```
@@ -66,6 +71,7 @@ mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
 osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
 rm *.tar.* *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.xz .
+ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig-cargo-vendor.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
