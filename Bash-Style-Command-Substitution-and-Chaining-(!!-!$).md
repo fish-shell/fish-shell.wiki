@@ -1,3 +1,16 @@
+Since fish 3.6, abbr can be used for a nice replacement for bash's history substitution features.
+
+For just `!!`:
+
+```fish
+function last_history_item; echo $history[1]; end 
+abbr -a !! --position anywhere --function last_history_item
+```
+
+The rest of this article is outdated and should be rewritten.
+
+----
+
 I tried, I really tried to give up bash's history substitution. For the most part, I'm successful, but the 'sudo !!' and 'mkdir ...; cd !$' habits are really strong.
 
 So, while I still use fish's vastly improved command line editing features, I did set up the following:
