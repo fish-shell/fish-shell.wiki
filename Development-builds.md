@@ -12,10 +12,10 @@ To build and install the latest fish code, use Homebrew:
 brew install --HEAD fish
 ```
 
-Note that this will not keep you up-to-date, and you may need to frequently run a command such as:
+Note that this will not keep you up-to-date, and you may need to frequently run:
 
 ```
-brew remove fish; and brew install --HEAD fish
+brew reinstall fish
 ```
 
 Because of the way Homebrew installs new versions, you will need to `exec fish` in all running shells, or restart all instances.
@@ -31,8 +31,6 @@ Development builds are currently available on the following platforms:
 * Ubuntu (all supported releases except Trusty) - [Install using Ubuntu PPA](#ubuntu-ppa-instructions)
 * Debian (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * openSUSE (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
-* Red Hat Enterprise Linux (versions 6 and 7) - these packages should install cleanly on CentOS 6 & 7, too - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
-* CentOS (version 8) - these packages should install cleanly on Red Hat Enterprise Linux 8, too - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * Fedora (all supported releases) - [Install using openSUSE Build Service](http://software.opensuse.org/download.html?project=shells%3Afish%3Anightly%3Amaster&package=fish)
 * Arch - via the AUR `fish-git` package (note this will not keep itself up-to-date)
 
