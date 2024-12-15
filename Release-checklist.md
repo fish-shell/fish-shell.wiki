@@ -3,7 +3,8 @@
  * Branch the tree to the appropriate "Integration" branch.
 
 # Prep the source tree
- * Note the release date in the release notes and commit this change: `git add CHANGELOG.rst; git commit -m "Release $VERSION"`
+ * Change the version in Cargo.toml
+ * Note the release date in the release notes and commit this change: `git add CHANGELOG.rst Cargo.toml; git commit -m "Release $VERSION"`
  * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
  * Push to upstream: `git push --tags origin Integration_$VERSION`
 
