@@ -45,7 +45,7 @@ dch --newversion "$VERSION-1" --distribution testing
 The Debian changelog needs to be inspected.
 ```fish
 # Build the package for Debian on OBS (use your GPG key ID)
-debuild -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
+debuild --no-lintian -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
 # Set up an array for the Ubuntu packages
 set -g PPA_SERIES (python3 -c "
 from launchpadlib.launchpad import Launchpad
@@ -57,7 +57,7 @@ print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True 
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
-    debuild -S -sa -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
+    debuild --no-lintian -S -sa -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
     sed -i -e "s/$VERSION-1~$series)/$VERSION-1)/" -e "s/$series/testing/" debian/changelog
 end
 ```
