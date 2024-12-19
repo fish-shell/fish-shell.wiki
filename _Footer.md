@@ -1,1 +1,1 @@
-[Fish](https://fishshell.com/) - The friendly interactive shell 
+[fish](https://fishshell.com/) - The friendly interactive shell 
