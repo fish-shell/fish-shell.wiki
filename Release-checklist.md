@@ -19,19 +19,19 @@ You should get the path to the tarball (something like `~/fish_built/fish-$VERSI
 Sign the tarball:
 
 ```fish
-gpg --sign --detach --armor fish-$VERSION.tar.xz
+gpg --sign --detach --armor ~/fish_built/fish-$VERSION.tar.xz
 ```
 
 # Build the Linux source packages.
 ```fish
+# Make the vendor tarball
+build_tools/make_vendor_tarball.sh
 # Copy `~/fish_built/fish-$VERSION.tar.xz` to the staging area 
 cp ~/fish_built/fish-$VERSION.tar.xz ~/fish_built/release/
 # Make the Debian staging area
 mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.xz fish_$VERSION.orig.tar.xz
 # Unpack the tarball
 tar xf fish_$VERSION.orig.tar.xz; and cd fish-$VERSION
-# Make the vendor tarball
-build_tools/make_vendor_tarball.sh
 ln -s ~/fish_built/fish-$VERSION-vendor.tar.xz ../fish_$VERSION.orig-cargo-vendor.tar.xz
 mkdir cargo-vendor
 tar -C cargo-vendor -x -f ../fish_$VERSION.orig-cargo-vendor.tar.xz
@@ -64,12 +64,12 @@ end
 
 # Upload the Ubuntu packages
  * `cd ~/fish_built/release/dpkgs`
- * `for i in fish_$VERSION-1\~*.changes; dput fish-release-3 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
+ * `for i in fish_$VERSION-1\~*.changes; dput fish-release-4 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
 
 # Prep the OBS repository
 ```fish
 mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
-osc checkout shells:fish:release:3/fish; cd shells:fish:release:3/fish
+osc checkout shells:fish:release:4/fish; cd shells:fish:release:4/fish
 rm *.tar.* *.dsc
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION.orig-cargo-vendor.tar.xz .
@@ -90,11 +90,10 @@ osc addremove; osc commit -m "New release: $VERSION"
 * `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.pkg <AC_USER>`
 * `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.app.zip <AC_USER>`
 
-The Mac packages consist of a Mac installer package `.pkg` and a double-clickable app. Anyone can build these, however both must be code-signed and [notarized](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow) to launch successfully on users' machines. [ridiculous_fish](https://github.com/ridiculousfish) currently holds the code signing certs.
+The Mac packages consist of a Mac installer package `.pkg` and a double-clickable app. Anyone can build these, however both must be code-signed and [notarized](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow) to launch successfully on users' machines. [ridiculous_fish](https://github.com/ridiculousfish) currently holds the code signing certs, but the process can be triggered using [a GitHub workflow](https://github.com/fish-shell/fish-shell/actions/workflows/mac_codesign.yml).
 
 # Upload to GitHub
  * Add the release notes, tarball, tarball signature and the Mac package/installer
- * For major/minor (X.X.0) releases, add the release notes for the betas (if any) as well. Consider adding the preceding release's notes for point releases.
  * Point people away from the GitHub generated tarballs with the following text:
 
 > Download links:
@@ -110,4 +109,5 @@ The Mac packages consist of a Mac installer package `.pkg` and a double-clickabl
 # After the release
 There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Consider:
  * Running `make lint-all`
+ * Upgrading all the dependencies
  * Merge `master` into `coverity-scan-master`
