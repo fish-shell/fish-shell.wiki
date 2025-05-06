@@ -10,7 +10,7 @@ Before you continue, you will need to know the two-letter ISO 639-1 language cod
 
 Let's start translating!
 
-First, create the translation template by running `build_tools/fish_xgettext.fish`. This will output a file `messages.pot`. Copy this file to `po/[LANGUAGE CODE].po` if it does not exist (for example, if you are translating to Uighur, you should type `cp messages.pot po/ug.po`). Alternatively, to update an existing translation, use `msgmerge` (for example, for updating existing Uighur translations, use `msgmerge --update --no-fuzzy-matching po/ug.po messages.pot`).
+First, create the translation template by running `build_tools/fish_xgettext.fish`. This will output the file `messages.pot`. Copy this file to `po/[LANGUAGE CODE].po` if it does not exist (for example, if you are translating to Uighur, you should type `cp messages.pot po/ug.po`). Alternatively, to update an existing translation, use `msgmerge` (for example, for updating existing Uighur translations, use `msgmerge --update --no-fuzzy-matching po/ug.po messages.pot`).
 
 Open the newly created .po file in your editor of choice, and start translating. The .po file format is simple. It contains pairs of string in a format like:
 
