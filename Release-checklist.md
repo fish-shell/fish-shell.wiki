@@ -3,10 +3,11 @@
  * Branch the tree to the appropriate "Integration" branch.
 
 # Prep the source tree
+ * TODO this and some of the later steps can be done `build_tools/release.sh`
  * Change the version in `Cargo.toml` and run `cargo fetch --offline` to bump the version in `Cargo.lock`
  * Note the release date in the release notes and commit this change: `git add CHANGELOG.rst Cargo.toml Cargo.lock; git commit -m "Release $VERSION"`
  * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
- * Push to upstream: `git push --tags origin Integration_$VERSION`
+ * Push to upstream: `git push origin $VERSION && git push origin Integration_$VERSION` # Don't use --tags, that will push all tags.
 
 # Create a clean checkout and build the tarball
 ```fish
