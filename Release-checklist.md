@@ -41,7 +41,7 @@ tar -C cargo-vendor -x -f ../fish_$VERSION.orig-cargo-vendor.tar.xz
 cp -r ~/fish_built/release/fish-$VERSION/debian debian
 cp -r ~/fish-build/debian/changelog debian/changelog
 # Update the Debian changelog for the new version - interactive
-dch --newversion "$VERSION-1" --distribution testing "Release of new version $NEWVERSION."
+dch --newversion "$VERSION-1" --distribution testing "Release of new version $VERSION."
 ```
 The Debian changelog needs to be inspected.
 ```fish
