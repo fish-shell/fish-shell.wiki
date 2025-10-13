@@ -1,11 +1,12 @@
 ## Commits
 
-1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.rst). This is true for the core C++ code as well as the fish script files that are part of the core distribution. You can run `make style` to ensure your changes conform to the style guide. For C++ code this is done with `clang-format`. For fish scripts it is done with `fish_indent`.
+1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.rst). This is true for the core Rust code as well as the fish script files that are part of the core distribution. You can run `./build_tools/style.fish` to ensure your changes conform to the style guide. For C++ code this is done with `clang-format`. For fish scripts it is done with `fish_indent`.
 
 2. If a commit fixes an issue, reference that issue in the commit message. For example:
 
     >     Output embedded null characters more often
-    >     https://github.com/fish-shell/fish-shell/issues/444
+    >
+    >     Fixes #444
 
     or:
 
@@ -15,17 +16,15 @@
 
 3. If you fix an issue, move it to the current milestone. That is, tag it with the next milestone label.
 
-4. All non-trivial changes should be associated with an [issue](https://github.com/fish-shell/fish-shell/issues). If you make such a change, and there is not an issue for it yet, create an issue, move it to the current milestone, reference it in the commit. That should automatically close the issue when the commit is made but if it doesn't manually close it. Release notes are generated from the list of closed issues in the milestone.
-
-5. Do a `pull --rebase` before pushing your commits, so that history can be kept as linear as possible. For example:
+4. Do a `pull --rebase` before pushing your commits, so that history can be kept as linear as possible. For example:
 
     >     git commit -m "Replace a fixed size buffer with a std::string, preventing a buffer overflow. Fixes #456."
     >     git pull --rebase
     >     git push
 
-6. Avoid force-pushing to the master branch at almost all costs. Among other things, it breaks the [nightly builds](https://github.com/fish-shell/fish-shell/wiki/Nightly-builds).
+5. Avoid force-pushing to the master branch at almost all costs. Among other things, it breaks the [nightly builds](https://github.com/fish-shell/fish-shell/wiki/Nightly-builds).
 
-7. Try and use one change per commit; see the [Pro Git guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines).
+6. Try and use one change per commit; see the [Pro Git guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines).
 
 ## Merges
 
