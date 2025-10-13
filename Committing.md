@@ -1,6 +1,6 @@
 ## Commits
 
-1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.rst). This is true for the core Rust code as well as the fish script files that are part of the core distribution. You can run `./build_tools/style.fish` to ensure your changes conform to the style guide. For C++ code this is done with `clang-format`. For fish scripts it is done with `fish_indent`.
+1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.rst). This is true for the core Rust code as well as the fish script files that are part of the core distribution. You can run `./build_tools/style.fish` to ensure your changes conform to the style guide. For Rust code this is done with `rustfmt`. For fish scripts it is done with `fish_indent`.
 
 2. If a commit fixes an issue, reference that issue in the commit message. For example:
 
