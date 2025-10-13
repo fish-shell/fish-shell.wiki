@@ -1,11 +1,3 @@
-## Commit access
-
-Commit access is a privilege and a responsibility. Having commit rights means you are trusted to maintain and improve fish, using your judgement to improve fish in a way consistent with its design philosophy.
-
-fish-shell does NOT require code review for all changes. Small, non-controversial changes - especially changes without user-visible impact - are fine to merge without review from another committer. This is to keep fish-shell development fast, lightweight, and enjoyable. Don’t overthink it; commits can always be reverted if needed.
-
-For larger changes, request review from another committer.
-
 ## Commits
 
 1. Any changes must conform to the [style guide](https://github.com/fish-shell/fish-shell/blob/master/CONTRIBUTING.rst). This is true for the core Rust code as well as the fish script files that are part of the core distribution. You can run `./build_tools/style.fish` to ensure your changes conform to the style guide. For C++ code this is done with `clang-format`. For fish scripts it is done with `fish_indent`.
@@ -33,6 +25,15 @@ For larger changes, request review from another committer.
 5. Avoid force-pushing to the master branch at almost all costs. Among other things, it breaks the [nightly builds](https://github.com/fish-shell/fish-shell/wiki/Nightly-builds).
 
 6. Try and use one change per commit; see the [Pro Git guidelines](https://git-scm.com/book/ch5-2.html#Commit-Guidelines).
+
+## Commit access
+
+Commit access is a privilege and a responsibility. Having commit rights means you are trusted to maintain and improve fish, using your judgement to improve fish in a way consistent with its design philosophy.
+
+fish-shell does NOT require code review for all changes. Small, non-controversial changes - especially changes without user-visible impact - are fine to merge without review from another committer. This is to keep fish-shell development fast, lightweight, and enjoyable. Don’t overthink it; commits can always be reverted if needed.
+
+For larger changes, request review from another committer.
+
 
 ## Merges
 
