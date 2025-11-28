@@ -39,12 +39,6 @@ tar -C cargo-vendor -x -f ../fish_$VERSION.orig-cargo-vendor.tar.xz
 # (uupdate is an alternative method if you have a previous version available).
 # Copy in the Debian packaging information
 cp -r contrib/debian debian
-cp -r ~/fish-build/debian/changelog debian/changelog
-# Update the Debian changelog for the new version - interactive
-dch --newversion "$VERSION-1" --distribution testing "Release of new version $VERSION."
-```
-The Debian changelog needs to be inspected.
-```fish
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild --no-lintian -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
 # Set up an array for the Ubuntu packages
