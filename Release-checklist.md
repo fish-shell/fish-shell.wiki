@@ -42,13 +42,7 @@ cp -r contrib/debian debian
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild --no-lintian -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
 # Set up an array for the Ubuntu packages
-set -g PPA_SERIES (python3 -c "
-from launchpadlib.launchpad import Launchpad
-launchpad = Launchpad.login_anonymously('fish shell build script', 'production', '~/.cache', version='devel')                  
-ubu = launchpad.projects('ubuntu')
-print('\n'.join(x['name'] for x in ubu.series.entries if x['supported'] == True and x['name'] not in ('trusty', 'xenial', 'bionic', 'focal')))   
-"
-)
+set -g PPA_SERIES (uv run --script build_tools/supported_ubuntu_versions.py)
 # Build the Ubuntu source packages
 for series in $PPA_SERIES
     sed -i -e "s/$VERSION-1)/$VERSION-1~$series)/" -e "s/testing/$series/" debian/changelog
