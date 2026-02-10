@@ -1,34 +1,19 @@
 # Before the release
  * Write the release notes.
- * Branch the tree to the appropriate "Integration" branch.
 
-# Prep the source tree
- * TODO this and some of the later steps can be done `build_tools/release.sh`
- * Change the version in `Cargo.toml` and run `cargo fetch --offline` to bump the version in `Cargo.lock`
- * Note the release date in the release notes and commit this change: `git add CHANGELOG.rst Cargo.toml Cargo.lock; git commit -m "Release $VERSION"`
- * Tag this commit: `git tag -a -m "Release $VERSION" $VERSION -s` (drop the `-s` to avoid GPG-signing the tag.
- * Push to upstream: `git push origin $VERSION && git push origin Integration_$VERSION` # Don't use --tags, that will push all tags.
-
-# Create a clean checkout and build the tarball
-```fish
-mkdir ~/fish_built/release; cd ~/fish_built/release
-git clone https://github.com/fish-shell/fish-shell/ -b $VERSION fish-$VERSION
-cd fish-$VERSION; ./build_tools/make_tarball.sh
-```
-You should get the path to the tarball (something like `~/fish_built/fish-$VERSION.tar.xz` and a SHA-256 sum.)
-
-Sign the tarball:
-
-```fish
-gpg --sign --detach --armor ~/fish_built/fish-$VERSION.tar.xz
-```
+# Run the release script:
+ * `set -g VERSION A.B.C`
+ * `build_tools/release.sh $VERSION` - this script bumps the version, creates a Git tag, pushes the tag, kicks off the release GitHub workflow (which builds a source tarball, signs it, builds the Linux and macOS binary packages, and creates a draft release on GitHub), GPG-signs the source tarball from the workflow, builds the documentation, updates the website, and sets up a new release the release notes.
 
 # Build the Linux source packages.
 ```fish
+mkdir -p  ~/fish_built/release/
+cd  ~/fish_built/release/
+wget https://github.com/fish-shell/fish-shell/releases/download/$VERSION/fish-$VERSION.tar.xz
+tar xf fish-$VERSION.tar.xz
+cd fish-$VERSION
 # Make the vendor tarball
 build_tools/make_vendor_tarball.sh
-# Copy `~/fish_built/fish-$VERSION.tar.xz` to the staging area 
-cp ~/fish_built/fish-$VERSION.tar.xz ~/fish_built/release/
 # Make the Debian staging area
 mkdir -p ~/fish_built/release/dpkgs; and cd ~/fish_built/release/dpkgs; and ln -s ../fish-$VERSION.tar.xz fish_$VERSION.orig.tar.xz
 # Unpack the tarball
@@ -36,9 +21,12 @@ tar xf fish_$VERSION.orig.tar.xz; and cd fish-$VERSION
 ln -s ~/fish_built/fish-$VERSION-vendor.tar.xz ../fish_$VERSION.orig-cargo-vendor.tar.xz
 mkdir cargo-vendor
 tar -C cargo-vendor -x -f ../fish_$VERSION.orig-cargo-vendor.tar.xz
-# (uupdate is an alternative method if you have a previous version available).
 # Copy in the Debian packaging information
 cp -r contrib/debian debian
+# The vendor tarball contains a new .cargo/config.toml, which has the
+# vendoring overrides appended to it. dpkg-source will add this as a
+# patch using the flags in debian/
+cp cargo-vendor/.cargo/config.toml .cargo/config.toml
 # Build the package for Debian on OBS (use your GPG key ID)
 debuild --no-lintian -S -k3E03B4E97C71CD1C0E94B287FCA50E480C273BBA -d
 # Set up an array for the Ubuntu packages
@@ -56,6 +44,9 @@ end
  * `for i in fish_$VERSION-1\~*.changes; dput fish-release-4 $i; end` (or other appropriate PPA defined in `~/.dput.cf`)
 
 # Prep the OBS repository
+
+OBS builds do not use dput for the Debian builds.
+
 ```fish
 mkdir ~/fish_built/obs/; cd ~/fish_built/obs;
 osc checkout shells:fish:release:4/fish; cd shells:fish:release:4/fish
@@ -66,37 +57,24 @@ ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.debian.tar.xz .
 ln -s ~/fish_built/release/dpkgs/fish_$VERSION-1.dsc .
 set RPMVERSION (echo $VERSION |sed -e 's/-/+/' -e 's/-/./g')
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@RPMVERSION@/$RPMVERSION/g" < ~/fish_built/release/fish-$VERSION/fish.spec.in > fish.spec
-```
-
-STOP HERE: check the fish.spec file
-
-```fish
-osc addremove; osc commit -m "New release: $VERSION"
+osc addremove
+osc commit -m "New release: $VERSION"
 ```
 
 # Create the Mac packages
-* `./build_tools/make_pkg.sh`
-* `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.pkg <AC_USER>`
-* `./build_tools/mac_notarize.sh ~/fish_built/fish-$VERSION.app.zip <AC_USER>`
 
 The Mac packages consist of a Mac installer package `.pkg` and a double-clickable app. Anyone can build these, however both must be code-signed and [notarized](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow) to launch successfully on users' machines. [ridiculous_fish](https://github.com/ridiculousfish) currently holds the code signing certs, but the process can be triggered using [a GitHub workflow](https://github.com/fish-shell/fish-shell/actions/workflows/mac_codesign.yml).
 
 # Upload to GitHub
- * Add the release notes, tarball, tarball signature and the Mac package/installer
+ * The release notes, tarball, tarball signature, Linux binary packages and the Mac package/installer are all added by the workflow and scripts above.
  * Point people away from the GitHub generated tarballs with the following text:
 
 > Download links:
 > To download the source code for fish, we suggest the file named "fish-$VERSION.tar.xz". The file downloaded from "Source code (tar.gz)" will not build correctly. The SHA-256 sum of this file is <SHA SUM>. A GPG signature from <KEY NAME/ID> is available as "fish-$VERSION.tar.xz.asc".
-
-# Update the website
- * Clone down [`fish-site`](https://github.com/fish-shell/fish-site/) and follow the ["Making a New Release" instructions](https://github.com/fish-shell/fish-site/blob/master/CONTRIBUTING.md#making-a-new-release).
 
 # Send a release announcement
  * Email the fish-users mailing list. The `build_tools/list_committers_since.fish` script can be used to generate a list of new and returning committers, which helps to recognise the contribution they have made (an idea pinched from the Git release announcements).
  * Consider cc:ing the various distribution maintainers if you have their address to hand
 
 # After the release
-There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Consider:
- * Running `make lint-all`
- * Upgrading all the dependencies
- * Merge `master` into `coverity-scan-master`
+There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Any manual linting/formatting/refactoring and updating dependencies could be done now.
