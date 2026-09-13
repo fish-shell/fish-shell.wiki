@@ -33,9 +33,5 @@ osc addremove
 osc commit -m "New release: $VERSION"
 ```
 
-# Send a release announcement
- * Email the fish-users mailing list. The `build_tools/list_committers_since.fish` script can be used to generate a list of new and returning committers, which helps to recognise the contribution they have made (an idea pinched from the Git release announcements).
- * Consider cc:ing the various distribution maintainers if you have their address to hand
-
 # After the release
 There are a handful of maintenance things that can be done at almost any time, but right before the release is definitely the wrong time. Any manual linting/formatting/refactoring and updating dependencies could be done now.
